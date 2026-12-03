@@ -354,6 +354,10 @@ textarea.input{resize:none;height:46px;padding:11px 12px}
 .shop-sum{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;margin-bottom:12px}
 .shop-sum b{display:block;font-size:clamp(20px,6vw,26px);font-weight:800;letter-spacing:-.03em;margin-top:6px}
 .shop-sum small{display:block;font-size:12.5px;color:var(--muted);font-weight:600;margin-top:2px}
+.shop-tools{display:flex;gap:8px;margin:0 0 12px}
+.shop-tools button{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:12.5px;font-weight:650}
+.shop-tools button.on{border-color:color-mix(in srgb,var(--accent) 50%,transparent);color:var(--accent);background:var(--accent-soft)}
+.shop-tools .ic{width:14px;height:14px}
 .shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(152px,calc(50% - 6px)),1fr));grid-auto-rows:1fr;gap:12px}
 .prod{display:flex;flex-direction:column;min-width:0;height:100%;overflow:hidden;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;border-radius:var(--r-lg);background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);cursor:pointer;transition:transform .15s var(--ease),border-color .2s}
 .prod:active,.prod.hold{transform:scale(.97)}
@@ -598,6 +602,10 @@ textarea.input{resize:none;height:46px;padding:11px 12px}
         <button class="chip" data-v="algun">Algún día</button>
       </div>
       <div class="chips" id="shop-cats"></div>
+      <div class="shop-tools">
+        <button type="button" id="shop-sort"><i data-ic="sort"></i><span id="shop-sort-lbl">Más nuevos</span></button>
+        <button type="button" id="shop-group" class="on"><i data-ic="layers"></i>Por prioridad</button>
+      </div>
       <div id="shop-list"></div>
     </section>
   </div>
@@ -863,6 +871,8 @@ const P = {
   image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/>',
   spark:'<path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/>',
   pencil:'<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>',
+  sort:'<path d="m3 16 4 4 4-4M7 20V4M21 8l-4-4-4 4M17 4v16"/>',
+  layers:'<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/>',
   undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>'
 };
 const ic = n => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
@@ -970,7 +980,7 @@ const state = {
   fType:null, fMethod:null, debtTab:'me_deben',
   resPeriod:'mensual', resRef:new Date(), resCur:'ARS',
   mv:{}, debt:{},
-  products:[], shopCats:[], shopTab:'pendiente', shopPrio:new Set(), shopCat:null, pr:{}
+  products:[], shopCats:[], shopTab:'pendiente', shopPrio:new Set(), shopSort:'nuevo', shopByPrio:true, shopCat:null, pr:{}
 };
 let unsubs = [], recurringChecked = false, processing = false, loginPal = null;
 
@@ -2126,18 +2136,38 @@ function prodHTML(p, i){
     </div>
   </article>`;
 }
+// sin precio al final; pesos y dólares no se mezclan (no hay cotización): primero pesos, después dólares
+function shopCompare(a, b, tab){
+  const newer = tab === 'comprado' ? (b.boughtDate || '').localeCompare(a.boughtDate || '') || ((ts(b) - ts(a)) || 0) : ((ts(b) - ts(a)) || 0);
+  if(state.shopSort === 'nuevo') return newer;
+  return (!a.price - !b.price) || ((a.currency === 'USD') - (b.currency === 'USD'))
+    || (state.shopSort === 'barato' ? a.price - b.price : b.price - a.price) || newer;
+}
+const SORTS = { nuevo:'Más nuevos', barato:'Menor precio', caro:'Mayor precio' };
+$('#shop-sort').addEventListener('click', () => {
+  const k = Object.keys(SORTS);
+  state.shopSort = k[(k.indexOf(state.shopSort) + 1) % k.length];
+  $('#shop-sort-lbl').textContent = SORTS[state.shopSort];
+  $('#shop-sort').classList.toggle('on', state.shopSort !== 'nuevo');
+  state.seen.compras = new Set();
+  renderCompras();
+});
+$('#shop-group').addEventListener('click', () => {
+  state.shopByPrio = !state.shopByPrio;
+  $('#shop-group').classList.toggle('on', state.shopByPrio);
+  state.seen.compras = new Set();
+  renderCompras();
+});
 function renderCompras(){
   const tab = state.shopTab, cats = state.shopCats;
   if(state.shopCat && !cats.includes(state.shopCat)) state.shopCat = null;
   $('#shop-cats').hidden = !cats.length;
   $('#shop-cats').innerHTML = cats.map(c => `<button class="chip${c === state.shopCat ? ' on' : ''}" data-v="${esc(c)}">${esc(c)}</button>`).join('');
-  $('#shop-prio').hidden = tab === 'comprado';
+  $('#shop-prio').hidden = $('#shop-group').hidden = tab === 'comprado';
   const inTab = state.products.filter(p => (p.status === 'comprado') === (tab === 'comprado'));
   const list = inTab
     .filter(p => (tab === 'comprado' || !state.shopPrio.size || state.shopPrio.has(p.priority)) && (!state.shopCat || p.category === state.shopCat))
-    .sort(tab === 'comprado'
-      ? (a, b) => (b.boughtDate || '').localeCompare(a.boughtDate || '')
-      : (a, b) => (PRIO_ORDER[a.priority] ?? 1) - (PRIO_ORDER[b.priority] ?? 1) || ((ts(b) - ts(a)) || 0));
+    .sort((a, b) => (tab !== 'comprado' && state.shopByPrio ? (PRIO_ORDER[a.priority] ?? 1) - (PRIO_ORDER[b.priority] ?? 1) : 0) || shopCompare(a, b, tab));
   const sum = cur => list.filter(p => (p.currency || 'ARS') === cur).reduce((s, p) => s + (p.price || 0), 0);
   const usd = sum('USD'), noPrice = list.filter(p => !p.price).length;
   $('#shop-sum-lbl').textContent = tab === 'comprado' ? 'Ya compraste' : 'Te falta comprar';
