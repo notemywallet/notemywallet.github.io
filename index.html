@@ -406,6 +406,11 @@ textarea.input{resize:none;height:46px;padding:11px 12px}
 #m-prod .sheet-head{margin-bottom:8px}
 .pr-top{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:start;margin-bottom:9px}
 .pr-top-r{min-width:0}
+.url-row{display:flex;gap:6px}
+.url-row .input{flex:1;min-width:0}
+.url-row button{flex:none;width:40px;display:grid;place-items:center;border-radius:var(--r);background:var(--accent);color:var(--on-accent)}
+.url-row button:disabled{opacity:.55}
+.url-row button .ic{width:18px;height:18px}
 .pr-top-r label{display:block;font-weight:700;color:var(--muted)}
 /* ver producto */
 .vw-img{position:relative;aspect-ratio:4/3;max-height:300px;width:100%;border-radius:20px;overflow:hidden;margin-bottom:14px;
@@ -720,7 +725,10 @@ textarea.input{resize:none;height:46px;padding:11px 12px}
       <div class="photo" id="pr-photo" role="button" tabindex="0" aria-label="Cambiar foto"></div>
       <div class="pr-top-r">
         <label for="pr-url">Link del producto</label>
-        <input class="input" id="pr-url" type="url" inputmode="url" placeholder="Pegá el link y se completa solo">
+        <div class="url-row">
+          <input class="input" id="pr-url" type="url" inputmode="url" placeholder="Pegá el link">
+          <button type="button" id="pr-fetch" aria-label="Buscar datos del producto" title="Buscar datos del producto"><i data-ic="spark"></i></button>
+        </div>
         <p class="fetch-st" id="pr-fetch-st"></p>
         <div class="photo-tools">
           <button type="button" id="pr-pick"><i data-ic="image"></i>Foto</button>
@@ -1870,7 +1878,7 @@ $('#pr-cut').addEventListener('click', () => {
 
 /* ---- traer datos desde el link: solo, al pegar o terminar de escribir ---- */
 const fetchSt = (t, err) => { $('#pr-fetch-st').textContent = t || ''; $('#pr-fetch-st').classList.toggle('err', !!err); };
-let fetchSeq = 0, lastFetched = '', fetchTimer;
+let fetchSeq = 0, lastFetched = '';
 async function fetchFromUrl(){
   let url = $('#pr-url').value.trim();
   if(!url || /\s/.test(url) || !url.includes('.')) return;
@@ -1879,6 +1887,7 @@ async function fetchFromUrl(){
   if(url === lastFetched) return;
   lastFetched = url;
   const seq = ++fetchSeq;
+  $('#pr-fetch').disabled = true;
   fetchSt('Buscando el producto…');
   try{
     const p = await lookupProduct(url);
@@ -1893,11 +1902,12 @@ async function fetchFromUrl(){
   }catch(e){
     console.error(e);
     if(seq === fetchSeq) fetchSt('No pude leer esa página. Completá los datos a mano.', true);
+  }finally{
+    if(seq === fetchSeq) $('#pr-fetch').disabled = false;
   }
 }
-$('#pr-url').addEventListener('input', () => { clearTimeout(fetchTimer); fetchTimer = setTimeout(fetchFromUrl, 700); });
-$('#pr-url').addEventListener('paste', () => { clearTimeout(fetchTimer); setTimeout(fetchFromUrl, 0); });
-$('#pr-url').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); clearTimeout(fetchTimer); fetchFromUrl(); } });
+$('#pr-fetch').addEventListener('click', () => { lastFetched = ''; fetchFromUrl(); });
+$('#pr-url').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); lastFetched = ''; fetchFromUrl(); } });
 
 /* ---- categorías (arrancan vacías) ---- */
 function renderPrCats(){
@@ -1961,7 +1971,7 @@ $('#pr-cur').addEventListener('click', () => {
 function openProd(id = null){
   const p = id && state.products.find(x => x.id === id);
   if(id && !p) return;
-  imgJob++; fetchSeq++; clearTimeout(fetchTimer);
+  imgJob++; fetchSeq++; $('#pr-fetch').disabled = false;
   Object.assign(pr, {
     id:p ? id : null, currency:p?.currency || 'ARS', category:p?.category || null, priority:p?.priority || 'pronto',
     image:p?.image || '', status:p?.status || 'pendiente', original:null, cut:true, busy:false, task:null, catEditing:false
