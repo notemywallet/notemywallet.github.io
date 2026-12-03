@@ -354,19 +354,19 @@ textarea.input{resize:none;height:46px;padding:11px 12px}
 .shop-sum{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;margin-bottom:12px}
 .shop-sum b{display:block;font-size:clamp(20px,6vw,26px);font-weight:800;letter-spacing:-.03em;margin-top:6px}
 .shop-sum small{display:block;font-size:12.5px;color:var(--muted);font-weight:600;margin-top:2px}
-.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(152px,calc(50% - 6px)),1fr));gap:12px}
-.prod{display:flex;flex-direction:column;min-width:0;overflow:hidden;border-radius:var(--r-lg);background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);cursor:pointer;transition:transform .15s var(--ease),border-color .2s}
-.prod:active{transform:scale(.98)}
-.prod-img{position:relative;aspect-ratio:1;display:grid;place-items:center;padding:12%;
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(152px,calc(50% - 6px)),1fr));grid-auto-rows:1fr;gap:12px}
+.prod{display:flex;flex-direction:column;min-width:0;height:100%;overflow:hidden;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;border-radius:var(--r-lg);background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);cursor:pointer;transition:transform .15s var(--ease),border-color .2s}
+.prod:active,.prod.hold{transform:scale(.97)}
+.prod-img{position:relative;flex:none;aspect-ratio:1;width:100%;min-height:0;overflow:hidden;
   background:radial-gradient(70% 70% at 50% 45%,color-mix(in srgb,var(--accent) 10%,var(--card2)),var(--card2))}
-.prod-img img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 14px rgb(0 0 0/.22))}
-.prod-img>.ic{width:34px;height:34px;color:var(--dim)}
+.prod-img img{position:absolute;inset:12%;width:76%;height:76%;object-fit:contain;filter:drop-shadow(0 10px 14px rgb(0 0 0/.22))}
+.prod-img>.ic{position:absolute;inset:0;margin:auto;width:34px;height:34px;color:var(--dim)}
 .prio{position:absolute;left:8px;top:8px;display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:8px;font-size:10.5px;font-weight:750;background:color-mix(in srgb,var(--card) 80%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .prio::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
 .prio-ya{color:var(--out)}.prio-pronto{color:var(--buy)}.prio-algun{color:var(--accent)}
 .prod-body{display:flex;flex-direction:column;gap:3px;padding:10px 12px 12px;flex:1;min-width:0}
 .prod-cat{align-self:flex-start;max-width:100%;font-size:10.5px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:2px 7px;border-radius:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.prod-title{font-size:13.5px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.prod-title{font-size:13.5px;font-weight:600;line-height:1.3;height:2.6em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .prod-price{font-size:clamp(16px,4.6vw,19px);font-weight:800;letter-spacing:-.02em;margin-top:2px}
 .prod-store{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .prod-actions{display:flex;gap:6px;margin-top:auto;padding-top:8px}
@@ -376,26 +376,50 @@ textarea.input{resize:none;height:46px;padding:11px 12px}
 .prod-ok{flex:none;width:38px;display:grid;place-items:center;border-radius:11px;border:1px solid color-mix(in srgb,var(--in) 45%,transparent);color:var(--in);background:color-mix(in srgb,var(--in) 10%,transparent)}
 .prod.done .prod-img img{filter:grayscale(.6) drop-shadow(0 10px 14px rgb(0 0 0/.22));opacity:.75}
 .prod-done{font-size:11.5px;font-weight:700;color:var(--in)}
-.url-row{display:flex;gap:8px}
-.url-row .input{flex:1;min-width:0}
-.url-row button{flex:none;display:inline-flex;align-items:center;gap:6px;padding:0 14px;border-radius:var(--r);background:var(--accent);color:var(--on-accent);font-weight:700;font-size:13.5px}
-.url-row button:disabled{opacity:.6}
-.fetch-st{font-size:12px;color:var(--muted);margin:7px 2px 0;min-height:1em}
+.fetch-st{font-size:11.5px;color:var(--muted);margin:4px 2px 0;line-height:1.3}
+.fetch-st:empty,.photo-st:empty{display:none}
 .fetch-st.err{color:var(--out)}
-.photo{position:relative;width:132px;aspect-ratio:1;margin:0 auto 10px;border-radius:22px;display:grid;place-items:center;overflow:hidden;cursor:pointer;
+.photo{position:relative;width:100%;aspect-ratio:1;border-radius:18px;display:grid;place-items:center;overflow:hidden;cursor:pointer;
   border:1px dashed var(--line2);background:radial-gradient(70% 70% at 50% 45%,color-mix(in srgb,var(--accent) 12%,var(--card2)),var(--card2))}
 .photo img{width:84%;height:84%;object-fit:contain;filter:drop-shadow(0 8px 12px rgb(0 0 0/.25))}
 .photo>.ic{width:30px;height:30px;color:var(--dim)}
 .photo.busy::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,color-mix(in srgb,#fff 22%,transparent) 50%,transparent 70%);background-size:220% 100%;animation:shine 1.1s linear infinite}
 @keyframes shine{from{background-position:120% 0}to{background-position:-120% 0}}
-.photo-st{text-align:center;font-size:12px;color:var(--muted);margin:-4px 0 12px;min-height:1em}
-.photo-tools{display:flex;justify-content:center;gap:8px;margin-bottom:14px}
-.photo-tools button{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:var(--muted);font-size:12.5px;font-weight:650}
+.photo-st{font-size:11.5px;color:var(--muted);margin:6px 2px 0;line-height:1.3}
+.photo-tools{display:flex;gap:6px;margin-top:6px}
+.photo-tools button{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:var(--muted);font-size:12.5px;font-weight:650}
 .photo-tools button.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
 .photo-tools .ic{width:14px;height:14px}
 .price-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
 .price-row .input{font-weight:700}
-.price-row .pill{padding:11px 14px}
+.price-row .pill{padding:8px 10px;font-size:12px}
+.prio-opts button{padding:7px 4px!important}
+/* hoja de agregar/editar: todo más junto */
+#f-prod .field{margin-bottom:9px}
+#f-prod label,#f-prod .field-head label{margin-bottom:4px;font-size:12px}
+#f-prod .field-head .link{margin-bottom:4px}
+#f-prod .input{padding:9px 11px}
+#f-prod textarea.input{height:auto;min-height:0}
+#f-prod .picks button{padding:6px 11px;font-size:13px}
+#f-prod .btn{padding:13px;margin-top:4px}
+#f-prod .btn-ghost,#f-prod .btn-danger{padding:11px;margin-top:6px}
+#m-prod .sheet-head{margin-bottom:8px}
+.pr-top{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:start;margin-bottom:9px}
+.pr-top-r{min-width:0}
+.pr-top-r label{display:block;font-weight:700;color:var(--muted)}
+/* ver producto */
+.vw-img{position:relative;aspect-ratio:4/3;max-height:300px;width:100%;border-radius:20px;overflow:hidden;margin-bottom:14px;
+  background:radial-gradient(70% 70% at 50% 45%,color-mix(in srgb,var(--accent) 12%,var(--card2)),var(--card2))}
+.vw-img img{position:absolute;inset:8%;width:84%;height:84%;object-fit:contain;filter:drop-shadow(0 12px 18px rgb(0 0 0/.25))}
+.vw-img>.ic{position:absolute;inset:0;margin:auto;width:40px;height:40px;color:var(--dim)}
+.vw-title{font-size:18px;font-weight:700;letter-spacing:-.015em;line-height:1.3;margin:8px 0 6px;overflow-wrap:anywhere}
+.vw-price{font-size:28px;font-weight:800;letter-spacing:-.03em}
+.vw-specs{border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.vw-specs div{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:10px;padding:9px 12px;font-size:13.5px}
+.vw-specs div:nth-child(odd){background:var(--card2)}
+.vw-specs span{color:var(--muted);font-weight:600;overflow-wrap:anywhere}
+.vw-specs b{font-weight:600;overflow-wrap:anywhere}
+.prio.inline{position:static}
 .prio-opts button{flex-direction:column;gap:2px;padding:10px 4px}
 .prio-opts small{font-size:10.5px;font-weight:500;color:var(--dim)}
 .prio-opts button.on small{color:inherit;opacity:.8}
@@ -692,27 +716,25 @@ textarea.input{resize:none;height:46px;padding:11px 12px}
   <div class="grip"></div>
   <div class="sheet-head"><h3 id="pr-title"></h3><button class="x" data-close aria-label="Cerrar"><i data-ic="x"></i></button></div>
   <form id="f-prod" novalidate>
-    <div class="field">
-      <label for="pr-url">Link del producto</label>
-      <div class="url-row">
-        <input class="input" id="pr-url" type="url" inputmode="url" placeholder="Pegá el link de Mercado Libre, Shop, etc.">
-        <button type="button" id="pr-fetch"><i data-ic="spark"></i>Traer</button>
+    <div class="pr-top">
+      <div class="photo" id="pr-photo" role="button" tabindex="0" aria-label="Cambiar foto"></div>
+      <div class="pr-top-r">
+        <label for="pr-url">Link del producto</label>
+        <input class="input" id="pr-url" type="url" inputmode="url" placeholder="Pegá el link y se completa solo">
+        <p class="fetch-st" id="pr-fetch-st"></p>
+        <div class="photo-tools">
+          <button type="button" id="pr-pick"><i data-ic="image"></i>Foto</button>
+          <button type="button" id="pr-cut"><i data-ic="spark"></i>Sin fondo</button>
+        </div>
       </div>
-      <p class="fetch-st" id="pr-fetch-st"></p>
     </div>
-    <div class="photo" id="pr-photo" role="button" tabindex="0" aria-label="Cambiar foto"></div>
     <p class="photo-st" id="pr-photo-st"></p>
-    <div class="photo-tools">
-      <button type="button" id="pr-pick"><i data-ic="image"></i>Subir foto</button>
-      <button type="button" id="pr-cut"><i data-ic="spark"></i>Sin fondo</button>
-    </div>
     <input type="file" id="pr-file" accept="image/*" hidden>
     <div class="field"><label for="pr-name">Nombre</label><input class="input" id="pr-name" maxlength="140" placeholder="Qué querés comprar"></div>
-    <div class="field">
-      <label for="pr-price">Precio</label>
-      <div class="price-row"><input class="input num" id="pr-price" type="text" inputmode="numeric" placeholder="Opcional"><button type="button" class="pill" id="pr-cur">Pesos</button></div>
+    <div class="field two">
+      <div><label for="pr-price">Precio</label><div class="price-row"><input class="input num" id="pr-price" type="text" inputmode="numeric" placeholder="Opcional"><button type="button" class="pill" id="pr-cur">Pesos</button></div></div>
+      <div><label for="pr-store">Tienda</label><input class="input" id="pr-store" maxlength="60" placeholder="Opcional"></div>
     </div>
-    <div class="field"><label for="pr-store">Tienda</label><input class="input" id="pr-store" maxlength="60" placeholder="Opcional"></div>
     <div class="field">
       <div class="field-head"><label>Categoría</label><button type="button" class="link" id="pr-cat-edit">Editar</button></div>
       <div class="picks" id="pr-cats"></div>
@@ -725,12 +747,24 @@ textarea.input{resize:none;height:46px;padding:11px 12px}
         <button type="button" data-v="algun">Algún día<small>Sin apuro</small></button>
       </div>
     </div>
-    <div class="field"><label for="pr-specs">Detalles y specs</label><textarea class="input" id="pr-specs" rows="4" style="height:auto;min-height:92px" placeholder="Uno por línea. Ej: Color: Negro"></textarea></div>
+    <div class="field"><label for="pr-specs">Detalles y specs</label><textarea class="input" id="pr-specs" rows="3" placeholder="Uno por línea. Ej: Color: Negro"></textarea></div>
     <button type="submit" class="btn" id="pr-save">Guardar</button>
     <a class="btn-ghost" id="pr-open" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;text-decoration:none;color:inherit">Abrir en la tienda</a>
     <button type="button" class="btn-ghost" id="pr-done"></button>
     <button type="button" class="btn-danger" id="pr-del">Eliminar producto</button>
   </form>
+</div></div>
+
+<!-- Ver producto -->
+<div class="sheet-bg" id="m-view"><div class="sheet">
+  <div class="grip"></div>
+  <div class="sheet-head"><div id="vw-tag"></div><div style="display:flex;gap:8px"><button class="x" id="vw-edit" aria-label="Editar"><i data-ic="pencil"></i></button><button class="x" data-close aria-label="Cerrar"><i data-ic="x"></i></button></div></div>
+  <div class="vw-img" id="vw-img"></div>
+  <span class="prod-cat" id="vw-cat"></span>
+  <h3 class="vw-title" id="vw-title"></h3>
+  <p class="vw-price num" id="vw-price"></p>
+  <p class="row-sub" id="vw-store"></p>
+  <div id="vw-specs"></div>
 </div></div>
 
 <!-- Ajustes -->
@@ -820,6 +854,7 @@ const P = {
   ext:'<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
   image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/>',
   spark:'<path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/>',
+  pencil:'<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>',
   undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>'
 };
 const ic = n => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
@@ -1659,34 +1694,105 @@ function parseProduct(html, pageUrl){
   return out;
 }
 
-// Las tiendas no dejan leer su página desde otro sitio (CORS): se pide a lectores públicos que sí lo permiten
-async function fetchPageHTML(url){
-  const tries = [
-    async () => {
+// Mercado Libre: su API pública (si responde) trae todo; si no, igual sale el nombre del link
+const ML_ID = /\b(MLA|MLB|MLM|MLC|MCO|MLU|MPE|MLV)-?(\d{6,})/i;
+async function fromMercadoLibre(url){
+  const m = url.match(ML_ID);
+  if(!m || !/mercadoli[bv]re|meli/i.test(url)) return null;
+  const id = (m[1] + m[2]).toUpperCase();
+  for(const ep of /\/p\/[A-Z]{3}\d/i.test(url) ? ['products','items'] : ['items','products']){
+    try{
+      const r = await fetch(`https://api.mercadolibre.com/${ep}/${id}`);
+      if(!r.ok) continue;
+      const j = await r.json(), pic = j.pictures?.[0], win = j.buy_box_winner || {};
+      return { name:j.title || j.name || '', price:j.price ?? win.price ?? 0, currency:j.currency_id || win.currency_id || 'ARS',
+        image:pic?.secure_url || pic?.url || j.thumbnail || '', store:'Mercado Libre',
+        specs:(j.attributes || []).filter(a => a.name && a.value_name).slice(0, 20).map(a => `${a.name}: ${a.value_name}`) };
+    }catch(e){ console.warn(e); }
+  }
+  return null;
+}
+// "…/MLA-123-zapatillas-nike-air-_JM" → "Zapatillas nike air"
+function nameFromUrl(url){
+  try{
+    const seg = new URL(url).pathname.split('/').map(decodeURIComponent)
+      .map(s => s.replace(/^[A-Z]{3}-?\d+-?/i, '').replace(/-?_JM.*$/i, '').replace(/\.html?$/i, ''))
+      .filter(s => s.includes('-') && /[a-z]{3}/i.test(s)).sort((a, b) => b.length - a.length)[0] || '';
+    return cap(seg.replace(/[-_]+/g, ' ').trim());
+  }catch{ return ''; }
+}
+// Jina devuelve markdown: título, primera foto y primer precio con pinta de precio
+function parseMarkdown(md, pageUrl){
+  const name = (md.match(/^Title:\s*(.+)$/m) || [])[1] || '';
+  const img = (md.match(/!\[[^\]]*\]\((https?:\/\/[^)\s]+\.(?:jpe?g|png|webp)[^)\s]*)\)/i) || [])[1] || '';
+  const pr = (md.match(/(US\$|U\$S|USD|\$)\s?(\d{1,3}(?:[.,]\d{3})+|\d+)(?:[.,]\d{2})?/) || []);
+  return { name:name.replace(/\s*[|–—-]\s*(mercado ?libre|mercado ?livre|amazon|shop|tienda oficial).*$/i, '').trim(), image:img,
+    price:pr[2] ? toNumber(pr[2]) : 0, currency:/US|U\$S/.test(pr[1] || '') ? 'USD' : 'ARS', store:storeFrom(pageUrl), specs:[] };
+}
+const BLOCKED = /captcha|verific|robot|access denied|just a moment|attention required|inici[aá] sesi[oó]n|ingres[aá] a tu cuenta|not found|404|error/i;
+// Las tiendas no dejan leer su página desde otro sitio (CORS): se prueban varios lectores públicos a la vez y se junta lo mejor
+async function lookupProduct(url){
+  const html = async (u, pick = r => r.text()) => { const r = await fetch(u); if(!r.ok) throw new Error(r.status); return parseProduct(await pick(r), url); };
+  const sources = [
+    fromMercadoLibre(url),
+    (async () => {
       const r = await fetch('https://api.microlink.io/?' + new URLSearchParams({ url, 'data.html.selector':'html', 'data.html.attr':'html' }));
       const j = await r.json();
       if(j.status !== 'success') throw new Error(j.message || 'microlink');
-      return j.data?.html ? j.data.html : `<title>${esc(j.data?.title || '')}</title><meta property="og:image" content="${esc(j.data?.image?.url || '')}"><meta property="og:site_name" content="${esc(j.data?.publisher || '')}">`;
-    },
-    async () => {
-      const r = await fetch('https://r.jina.ai/' + url, { headers:{ 'X-Return-Format':'html' } });
-      if(!r.ok) throw new Error('jina ' + r.status);
-      return r.text();
-    }
-  ];
-  let fallback = '';
-  for(const t of tries){
-    try{ const html = await withTimeout(t(), 30000); if(html.length > 2000) return html; fallback ||= html; }
-    catch(e){ console.warn(e); }
-  }
-  if(fallback) return fallback;
-  throw new Error('sin-html');
+      if(j.data?.html) return parseProduct(j.data.html, url);
+      return { name:j.data?.title || '', image:j.data?.image?.url || '', price:0, currency:'', store:j.data?.publisher || '', specs:[] };
+    })(),
+    html('https://api.allorigins.win/raw?url=' + encodeURIComponent(url)),
+    html('https://api.codetabs.com/v1/proxy/?quest=' + encodeURIComponent(url)),
+    (async () => { const r = await fetch('https://r.jina.ai/' + url); if(!r.ok) throw new Error(r.status); return parseMarkdown(await r.text(), url); })()
+  ].map(p => withTimeout(p, 20000).catch(e => { console.warn(e); return null; }));
+  const got = (await Promise.all(sources)).filter(p => p && !BLOCKED.test(p.name || '') && (p.name || p.price || p.image));
+  // el que trae más datos manda; los demás completan lo que falte
+  got.sort((a, b) => (!!b.name + !!b.price + !!b.image + (b.specs?.length > 0)) - (!!a.name + !!a.price + !!a.image + (a.specs?.length > 0)));
+  const out = { name:'', price:0, currency:'', image:'', store:'', specs:[] };
+  for(const p of got) for(const k in out) if(!(Array.isArray(out[k]) ? out[k].length : out[k]) && p[k]) out[k] = p[k];
+  out.name ||= nameFromUrl(url);
+  out.store ||= storeFrom(url);
+  return out;
 }
 
 /* ---- foto: se trae por un proxy de imágenes (con CORS), se le saca el fondo en el navegador y se guarda chica como webp ---- */
 const imgProxy = u => 'https://images.weserv.nl/?' + new URLSearchParams({ url:u, w:'800', h:'800', fit:'inside', we:'', output:'png' });
-let bgLib = null;
-const loadBg = () => bgLib ||= import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm').catch(e => { bgLib = null; throw e; });
+// El recorte corre en un worker aparte: la página sigue respondiendo mientras tanto
+const BG_LIB = 'https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm';
+let bgWorker = null, bgSeq = 0;
+const bgWait = new Map();
+function bgRemove(blob, onProgress){
+  if(!bgWorker){
+    const src = `import { removeBackground } from '${BG_LIB}';
+self.onmessage = async ({ data:{ id, blob } }) => {
+  try{
+    const out = await removeBackground(blob, { model:'isnet_quint8', proxyToWorker:false, output:{ format:'image/png' },
+      progress:(key, cur, total) => self.postMessage({ id, key, cur, total }) });
+    self.postMessage({ id, out });
+  }catch(e){ self.postMessage({ id, err:String(e && e.message || e) }); }
+};`;
+    bgWorker = new Worker(URL.createObjectURL(new Blob([src], { type:'text/javascript' })), { type:'module' });
+    bgWorker.onmessage = ({ data }) => {
+      const w = bgWait.get(data.id);
+      if(!w) return;
+      if(data.out){ bgWait.delete(data.id); w.ok(data.out); }
+      else if(data.err){ bgWait.delete(data.id); w.no(new Error(data.err)); }
+      else w.progress?.(data.key, data.cur, data.total);
+    };
+    bgWorker.onerror = e => { e.preventDefault(); for(const w of bgWait.values()) w.no(new Error('worker')); bgWait.clear(); bgWorker.terminate(); bgWorker = null; };
+  }
+  return new Promise((ok, no) => { const id = ++bgSeq; bgWait.set(id, { ok, no, progress:onProgress }); bgWorker.postMessage({ id, blob }); });
+}
+// fotos de cámara: se achican antes de recortar (más rápido y menos memoria)
+async function shrink(blob, max = 1024){
+  const bmp = await createImageBitmap(blob);
+  if(Math.max(bmp.width, bmp.height) <= max) return blob;
+  const k = max / Math.max(bmp.width, bmp.height), c = document.createElement('canvas');
+  c.width = Math.round(bmp.width*k); c.height = Math.round(bmp.height*k);
+  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  return new Promise(ok => c.toBlob(b => ok(b || blob), 'image/png'));
+}
 async function fetchImageBlob(src){
   if(src.startsWith('data:')) return (await fetch(src)).blob();
   for(const u of [imgProxy(src), src]){
@@ -1724,36 +1830,32 @@ function renderPhoto(){
 }
 let imgJob = 0;
 function setPhoto(source){
-  const job = ++imgJob;
+  const job = ++imgJob, mine = () => job === imgJob;
+  if(typeof source === 'string' && okUrl(source)) pr.image = source;   // se ve la de la tienda mientras se procesa
   pr.busy = true; renderPhoto(); photoSt('Trayendo la foto…');
   pr.task = (async () => {
+    let result = null;
     try{
-      const blob = typeof source === 'string' ? await fetchImageBlob(source) : source;
-      if(job !== imgJob) return;
-      pr.original = blob;
+      const blob = await shrink(typeof source === 'string' ? await fetchImageBlob(source) : source);
+      if(mine()) pr.original = blob;
       let out = blob, cut = false;
       if(pr.cut){
-        photoSt('Quitando el fondo…');
+        if(mine()) photoSt('Quitando el fondo… podés seguir usando la app.');
         try{
-          const { removeBackground } = await loadBg();
-          out = await removeBackground(blob, {
-            model:'isnet_quint8', output:{ format:'image/png' },
-            progress:(key, cur, total) => { if(job === imgJob && key.startsWith('fetch') && total) photoSt(`Preparando el recorte (solo la primera vez)… ${Math.round(cur/total*100)}%`); }
-          });
+          out = await bgRemove(blob, (key, cur, total) => { if(mine() && key.startsWith('fetch') && total) photoSt(`Preparando el recorte (solo la primera vez)… ${Math.round(cur/total*100)}%`); });
           cut = true;
         }catch(e){ console.error(e); toast('No se pudo quitar el fondo: queda la foto original.'); }
       }
-      if(job !== imgJob) return;
-      pr.image = await blobToDataURL(out, cut);
-      photoSt('');
+      result = await blobToDataURL(out, cut);
+      if(mine()){ pr.image = result; photoSt(''); }
     }catch(e){
       console.error(e);
-      if(job !== imgJob) return;
-      if(typeof source === 'string' && okUrl(source)){ pr.image = source; photoSt('No pude procesar la foto; se usa la de la tienda.'); }
-      else photoSt('No pude cargar esa foto.', true);
+      if(typeof source === 'string' && okUrl(source)){ result = source; if(mine()) photoSt('No pude procesar la foto; se usa la de la tienda.'); }
+      else if(mine()) photoSt('No pude cargar esa foto.', true);
     }finally{
-      if(job === imgJob){ pr.busy = false; renderPhoto(); }
+      if(mine()){ pr.busy = false; renderPhoto(); }
     }
+    return result;
   })();
 }
 $('#pr-photo').addEventListener('click', () => $('#pr-file').click());
@@ -1766,35 +1868,36 @@ $('#pr-cut').addEventListener('click', () => {
   if(src && !pr.busy) setPhoto(src);
 });
 
-/* ---- traer datos desde el link ---- */
+/* ---- traer datos desde el link: solo, al pegar o terminar de escribir ---- */
 const fetchSt = (t, err) => { $('#pr-fetch-st').textContent = t || ''; $('#pr-fetch-st').classList.toggle('err', !!err); };
+let fetchSeq = 0, lastFetched = '', fetchTimer;
 async function fetchFromUrl(){
   let url = $('#pr-url').value.trim();
-  if(!url || $('#pr-fetch').disabled) return;
+  if(!url || /\s/.test(url) || !url.includes('.')) return;
   if(!okUrl(url)) url = 'https://' + url;
   try{ url = new URL(url).href; }catch{ return fetchSt('Ese link no parece válido.', true); }
-  $('#pr-url').value = url;
-  $('#pr-fetch').disabled = true;
+  if(url === lastFetched) return;
+  lastFetched = url;
+  const seq = ++fetchSeq;
   fetchSt('Buscando el producto…');
   try{
-    const p = parseProduct(await fetchPageHTML(url), url);
-    if(!p.name && !p.image && !p.price) throw new Error('vacío');
+    const p = await lookupProduct(url);
+    if(seq !== fetchSeq || !$('#m-prod').classList.contains('in')) return;
     if(p.name) $('#pr-name').value = p.name.slice(0, 140);
-    if(p.price){ pr.currency = p.currency.toUpperCase() === 'USD' ? 'USD' : 'ARS'; setAmount($('#pr-price'), Math.round(p.price), pr.currency); }
+    if(p.price){ pr.currency = String(p.currency).toUpperCase() === 'USD' ? 'USD' : 'ARS'; setAmount($('#pr-price'), Math.round(p.price), pr.currency); }
     $('#pr-store').value = p.store.slice(0, 60);
     if(p.specs.length) $('#pr-specs').value = p.specs.join('\n');
-    fetchSt(p.price ? 'Listo, revisá los datos.' : 'Traje lo que pude: completá el precio.');
+    fetchSt(p.price && p.image ? 'Listo, revisá los datos.' : 'Traje lo que pude: completá lo que falte.');
     syncProd();
     if(p.image) setPhoto(p.image);
   }catch(e){
     console.error(e);
-    fetchSt('No pude leer esa página. Completá los datos a mano.', true);
-    if(!$('#pr-store').value) $('#pr-store').value = storeFrom(url);
-  }finally{ $('#pr-fetch').disabled = false; }
+    if(seq === fetchSeq) fetchSt('No pude leer esa página. Completá los datos a mano.', true);
+  }
 }
-$('#pr-fetch').addEventListener('click', fetchFromUrl);
-$('#pr-url').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); fetchFromUrl(); } });
-$('#pr-url').addEventListener('paste', () => setTimeout(() => { if(!$('#pr-name').value) fetchFromUrl(); }, 0));
+$('#pr-url').addEventListener('input', () => { clearTimeout(fetchTimer); fetchTimer = setTimeout(fetchFromUrl, 700); });
+$('#pr-url').addEventListener('paste', () => { clearTimeout(fetchTimer); setTimeout(fetchFromUrl, 0); });
+$('#pr-url').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); clearTimeout(fetchTimer); fetchFromUrl(); } });
 
 /* ---- categorías (arrancan vacías) ---- */
 function renderPrCats(){
@@ -1858,13 +1961,14 @@ $('#pr-cur').addEventListener('click', () => {
 function openProd(id = null){
   const p = id && state.products.find(x => x.id === id);
   if(id && !p) return;
-  imgJob++;
+  imgJob++; fetchSeq++; clearTimeout(fetchTimer);
   Object.assign(pr, {
     id:p ? id : null, currency:p?.currency || 'ARS', category:p?.category || null, priority:p?.priority || 'pronto',
     image:p?.image || '', status:p?.status || 'pendiente', original:null, cut:true, busy:false, task:null, catEditing:false
   });
   $('#pr-title').textContent = p ? 'Editar producto' : 'Agregar producto';
   $('#pr-url').value = p?.url || '';
+  lastFetched = p?.url || '';
   $('#pr-name').value = p?.name || '';
   $('#pr-store').value = p?.store || '';
   $('#pr-specs').value = (p?.specs || []).join('\n');
@@ -1887,24 +1991,20 @@ $('#f-prod').addEventListener('submit', async e => {
     if(!okUrl(url)) url = 'https://' + url;
     try{ url = new URL(url).href; }catch{ return toast('El link no es válido.'); }
   }
-  const save = $('#pr-save');
-  if(pr.busy){
-    save.disabled = true; save.textContent = 'Terminando la foto…';
-    await pr.task;
-    save.disabled = false; save.textContent = 'Guardar';
-  }
   const payload = {
     name, url, store:$('#pr-store').value.trim() || (url ? storeFrom(url) : ''),
     price:getAmount($('#pr-price')), currency:pr.currency, category:pr.category || null, priority:pr.priority,
     image:pr.image || '', specs:$('#pr-specs').value.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 30).map(s => s.slice(0, 240))
   };
-  const id = pr.id;
+  const id = pr.id, ref = id ? doc(db,'users',state.user.uid,'wishlist',id) : doc(collection(db,'users',state.user.uid,'wishlist'));
+  const pending = pr.busy ? pr.task : null;
   closeModal('m-prod');
   try{
-    if(id) await updateDoc(doc(db,'users',state.user.uid,'wishlist',id), payload);
-    else await setDoc(doc(collection(db,'users',state.user.uid,'wishlist')), { ...payload, status:'pendiente', boughtDate:null, createdAt:serverTimestamp() });
-    toast(id ? 'Producto actualizado.' : 'Agregado a tu lista.');
-  }catch(err){ console.error(err); toast('No se pudo guardar. Revisá tu conexión.'); }
+    if(id) await updateDoc(ref, payload);
+    else await setDoc(ref, { ...payload, status:'pendiente', boughtDate:null, createdAt:serverTimestamp() });
+    toast(pending ? 'Guardado. La foto se termina de procesar sola.' : id ? 'Producto actualizado.' : 'Agregado a tu lista.');
+  }catch(err){ console.error(err); toast('No se pudo guardar. Revisá tu conexión.'); return; }
+  pending?.then(img => img && img !== payload.image && updateDoc(ref, { image:img }).catch(console.error));
 });
 async function toggleBought(id){
   const p = state.products.find(x => x.id === id);
@@ -1947,22 +2047,66 @@ $('#shop-cats').addEventListener('click', e => {
   state.shopCat = state.shopCat === b.dataset.v ? null : b.dataset.v;
   renderCompras();
 });
-$('#shop-list').addEventListener('click', e => {
-  if(e.target.closest('a')) return;   // "Comprar" abre la tienda
-  const ok = e.target.closest('[data-done]');
-  if(ok) return toggleBought(ok.dataset.done);
-  const c = e.target.closest('[data-prod]');
-  if(c) openProd(c.dataset.prod);
-});
+// toque: ver el producto · mantener apretado 0,3 s: editarlo
+{
+  const list = $('#shop-list');
+  let hold = null;
+  const swallow = ev => { ev.stopPropagation(); ev.preventDefault(); document.removeEventListener('click', swallow, true); };
+  const cancel = () => { if(hold){ clearTimeout(hold.t); hold.c.classList.remove('hold'); hold = null; } };
+  list.addEventListener('pointerdown', e => {
+    const c = e.target.closest('[data-prod]');
+    if(!c || e.button > 0 || e.target.closest('a,button')) return;
+    c.classList.add('hold');
+    hold = { c, x:e.clientX, y:e.clientY, t:setTimeout(() => {
+      hold = null; c.classList.remove('hold');
+      navigator.vibrate?.(12);
+      // el "click" que llega al soltar no tiene que cerrar la hoja recién abierta
+      document.addEventListener('click', swallow, true);
+      document.addEventListener('pointerdown', () => document.removeEventListener('click', swallow, true), { capture:true, once:true });
+      openProd(c.dataset.prod);
+    }, 300) };
+  });
+  list.addEventListener('pointermove', e => { if(hold && Math.hypot(e.clientX - hold.x, e.clientY - hold.y) > 8) cancel(); });
+  ['pointerup','pointercancel','pointerleave'].forEach(ev => list.addEventListener(ev, cancel));
+  list.addEventListener('contextmenu', e => { if(e.target.closest('[data-prod]')) e.preventDefault(); });
+  list.addEventListener('click', e => {
+    if(e.target.closest('a')) return;   // "Comprar" abre la tienda
+    const ok = e.target.closest('[data-done]');
+    if(ok) return toggleBought(ok.dataset.done);
+    const c = e.target.closest('[data-prod]');
+    if(c) viewProd(c.dataset.prod);
+  });
+}
+let viewId = null;
+function viewProd(id){
+  const p = state.products.find(x => x.id === id);
+  if(!p) return;
+  viewId = id;
+  const done = p.status === 'comprado';
+  $('#vw-img').innerHTML = p.image ? `<img src="${esc(p.image)}" alt="" referrerpolicy="no-referrer">` : ic('cart');
+  $('#vw-tag').innerHTML = done ? `<span class="prod-done">Comprado${p.boughtDate ? ' el ' + shortDate(p.boughtDate) : ''}</span>`
+    : PRIO[p.priority] ? `<span class="prio inline prio-${p.priority}">${PRIO[p.priority]}</span>` : '';
+  $('#vw-cat').hidden = !p.category; $('#vw-cat').textContent = p.category || '';
+  $('#vw-title').textContent = p.name;
+  $('#vw-price').innerHTML = p.price ? money(p.price, p.currency || 'ARS') : '<span class="row-sub">Sin precio</span>';
+  $('#vw-store').textContent = p.store || '';
+  const specs = p.specs || [];
+  $('#vw-specs').innerHTML = specs.length ? '<p class="eyebrow" style="margin:16px 0 8px">Características</p><div class="vw-specs">' + specs.map(s => {
+    const i = s.indexOf(':');
+    return i > 0 && i < 50 ? `<div><span>${esc(s.slice(0, i))}</span><b>${esc(s.slice(i + 1).trim())}</b></div>` : `<div><b style="grid-column:1/-1;font-weight:500">${esc(s)}</b></div>`;
+  }).join('') + '</div>' : '';
+  openModal('m-view');
+}
+$('#vw-edit').addEventListener('click', () => { closeModal('m-view'); openProd(viewId); });
 function prodHTML(p, i){
   const done = p.status === 'comprado';
   return `<article class="prod${done ? ' done' : ''}${i >= 0 ? ' anim' : ''}" style="--i:${i}" data-prod="${p.id}">
-    <div class="prod-img">${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ic('cart')}${!done && PRIO[p.priority] ? `<span class="prio prio-${p.priority}">${PRIO[p.priority]}</span>` : ''}</div>
+    <div class="prod-img">${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy" draggable="false" referrerpolicy="no-referrer">` : ic('cart')}${!done && PRIO[p.priority] ? `<span class="prio prio-${p.priority}">${PRIO[p.priority]}</span>` : ''}</div>
     <div class="prod-body">
-      ${p.category ? `<span class="prod-cat">${esc(p.category)}</span>` : ''}
+      <span class="prod-cat"${p.category ? '' : ' style="visibility:hidden"'}>${esc(p.category || '-')}</span>
       <p class="prod-title">${esc(p.name)}</p>
       <p class="prod-price num">${p.price ? money(p.price, p.currency || 'ARS') : '<span class="row-sub">Sin precio</span>'}</p>
-      ${p.store ? `<p class="prod-store">${esc(p.store)}</p>` : ''}
+      <p class="prod-store">${esc(p.store || '') || '&nbsp;'}</p>
       <div class="prod-actions">
         ${done
           ? `<span class="prod-done" style="flex:1;align-self:center">Comprado${p.boughtDate ? ' el ' + shortDate(p.boughtDate) : ''}</span><button type="button" class="prod-ok" data-done="${p.id}" title="Volver a la lista" aria-label="Volver a la lista">${ic('undo')}</button>`
