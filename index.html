@@ -970,7 +970,7 @@ const state = {
   fType:null, fMethod:null, debtTab:'me_deben',
   resPeriod:'mensual', resRef:new Date(), resCur:'ARS',
   mv:{}, debt:{},
-  products:[], shopCats:[], shopTab:'pendiente', shopPrio:null, shopCat:null, pr:{}
+  products:[], shopCats:[], shopTab:'pendiente', shopPrio:new Set(), shopCat:null, pr:{}
 };
 let unsubs = [], recurringChecked = false, processing = false, loginPal = null;
 
@@ -2047,8 +2047,9 @@ $('#shop-tabs').addEventListener('click', e => {
 $('#shop-prio').addEventListener('click', e => {
   const b = e.target.closest('[data-v]');
   if(!b) return;
-  state.shopPrio = state.shopPrio === b.dataset.v ? null : b.dataset.v;
-  $$('#shop-prio [data-v]').forEach(x => x.classList.toggle('on', x.dataset.v === state.shopPrio));
+  const s = state.shopPrio, v = b.dataset.v;
+  s.has(v) ? s.delete(v) : s.add(v);
+  b.classList.toggle('on', s.has(v));
   renderCompras();
 });
 $('#shop-cats').addEventListener('click', e => {
@@ -2133,7 +2134,7 @@ function renderCompras(){
   $('#shop-prio').hidden = tab === 'comprado';
   const inTab = state.products.filter(p => (p.status === 'comprado') === (tab === 'comprado'));
   const list = inTab
-    .filter(p => (tab === 'comprado' || !state.shopPrio || p.priority === state.shopPrio) && (!state.shopCat || p.category === state.shopCat))
+    .filter(p => (tab === 'comprado' || !state.shopPrio.size || state.shopPrio.has(p.priority)) && (!state.shopCat || p.category === state.shopCat))
     .sort(tab === 'comprado'
       ? (a, b) => (b.boughtDate || '').localeCompare(a.boughtDate || '')
       : (a, b) => (PRIO_ORDER[a.priority] ?? 1) - (PRIO_ORDER[b.priority] ?? 1) || ((ts(b) - ts(a)) || 0));
